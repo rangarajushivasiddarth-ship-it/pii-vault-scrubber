@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "PII Vault Scrubber",
+  "version": "0.2.0",
+  "description": "Local-first scrubber that masks secrets before sending prompts to AI tools and restores them on your screen.",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://aistudio.google.com/*",
+        "https://notebooklm.google.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://copilot.cloud.microsoft/*",
+        "https://copilot.com/*",
+        "https://grok.com/*",
+        "https://x.com/i/grok*",
+        "https://*.perplexity.ai/*",
+        "https://*.meta.ai/*",
+        "https://duck.ai/*",
+        "https://chat.deepseek.com/*",
+        "https://chat.mistral.ai/*",
+        "https://chat.qwen.ai/*",
+        "https://*.kimi.ai/*",
+        "https://*.kimi.com/*",
+        "https://chat.z.ai/*",
+        "https://huggingface.co/chat*",
+        "https://poe.com/*",
+        "https://you.com/*",
+        "https://openrouter.ai/*",
+        "https://arena.ai/*",
+        "https://lmarena.ai/*",
+        "https://t3.chat/*",
+        "https://manus.im/*",
+        "https://github.com/copilot*",
+        "https://v0.app/*",
+        "https://v0.dev/*",
+        "https://bolt.new/*",
+        "https://lovable.dev/*",
+        "https://replit.com/*",
+        "https://base44.app/*",
+        "https://web.telegram.org/*",
+        "https://web.whatsapp.com/*",
+        "https://discord.com/*",
+        "https://app.slack.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "PII Vault Scrubber",
+    "default_popup": "popup.html"
+  }
+}

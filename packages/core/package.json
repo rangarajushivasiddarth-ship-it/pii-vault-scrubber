@@ -1,0 +1,30 @@
+{
+  "name": "core",
+  "version": "1.0.0",
+  "description": "Local-first PII and secret scrubbing engine for PII Vault Scrubber.",
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "sync": "npm run build && node scripts/sync-extension.mjs",
+    "verify": "npm run typecheck && npm test && npm run sync",
+    "bench": "npm run build && node scripts/benchmark.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "main": "dist/index.js",
+  "license": "MIT"
+}
